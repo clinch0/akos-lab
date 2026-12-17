@@ -10,3 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: test -s hello.txt
+      - name: TruffleHog
+        run: |
+          mkdir scan
+          git archive HEAD | tar -x -C scan
+          docker run --rm -v "$PWD/scan:/scan" trufflesecurity/trufflehog:latest filesystem /scan --no-verification --fail
